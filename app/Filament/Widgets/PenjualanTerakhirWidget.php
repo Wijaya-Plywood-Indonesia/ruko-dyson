@@ -25,6 +25,11 @@ class PenjualanTerakhirWidget extends TableWidget
             ->recordUrl(null) // ⬅️ INI PENTING
             ->columns([
                 //
+                TextColumn::make('tanggal')
+                    ->label('Tanggal')
+                    ->datetime('d M Y')
+                    ->sortable(),
+
                 TextColumn::make('no_nota')
                     ->label('Nota')
                     ->searchable(),
@@ -55,7 +60,7 @@ class PenjualanTerakhirWidget extends TableWidget
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
-            ->defaultSort('created_at', 'desc')
+            ->defaultSort('tanggal', 'desc')
             ->filters([
                 //
             ])
